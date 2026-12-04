@@ -35,6 +35,18 @@
 			],
 			"isBackground": false,
 			"group": "build"
+		},
+		{
+			"label": "Build Library Client",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"cd /d client && npm install && npm run build"
+			],
+			"isBackground": false,
+			"group": "build"
 		}
 	]
 }
