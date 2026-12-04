@@ -23,6 +23,18 @@
 			],
 			"isBackground": false,
 			"group": "build"
+		},
+		{
+			"label": "Install API type dependencies",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"cd /d api && npm install"
+			],
+			"isBackground": false,
+			"group": "build"
 		}
 	]
 }

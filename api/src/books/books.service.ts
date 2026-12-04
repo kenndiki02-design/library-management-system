@@ -5,7 +5,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
-import { PrismaService } from '../prisma.service';
+import { PrismaService } from '../prisma/prisma.service';
 import { CreateBookDto } from './dto/create-book.dto';
 import { UpdateBookDto } from './dto/update-book.dto';
 
@@ -21,10 +21,14 @@ export class BooksService {
   constructor(private readonly prisma: PrismaService) {}
 
   async create(dto: CreateBookDto) {
-    const { totalCopies, ...rest } = dto;
+    const { totalCopies, publishedYear, ...rest } = dto;
     try {
       return await this.prisma.book.create({
-        data: { ...rest, copiesTotal: totalCopies },
+        data: {
+          ...rest,
+          copiesTotal: totalCopies,
+          publishedYear: publishedYear ?? 0,
+        },
         include: { genre: true },
       });
     } catch (e) {

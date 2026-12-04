@@ -1,4 +1,4 @@
-import { IsInt, IsNotEmpty, IsString, Matches, Max, MaxLength, Min } from 'class-validator';
+import { IsInt, IsNotEmpty, IsOptional, IsString, Matches, Max, MaxLength, Min } from 'class-validator';
 
 export class CreateBookDto {
   @IsString()
@@ -28,7 +28,8 @@ export class CreateBookDto {
   @Min(1)
   genreId!: number;
 
-  // Required by the Book model (publishedYear Int)
+  // Optional for compatibility; the service supplies a default for stored records.
+  @IsOptional()
   @IsInt()
   @Min(1)
   @Max(new Date().getFullYear() + 1)
