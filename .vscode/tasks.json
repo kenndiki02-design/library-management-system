@@ -47,6 +47,30 @@
 			],
 			"isBackground": false,
 			"group": "build"
+		},
+		{
+			"label": "Verify Library Backend",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"cd /d api && npm install && npm test -- --runInBand && npm run build"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Build Final Library API",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"cd /d api && npm run build"
+			],
+			"isBackground": false,
+			"group": "build"
 		}
 	]
 }
