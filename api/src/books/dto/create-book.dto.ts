@@ -13,6 +13,7 @@ export class CreateBookDto {
 
   // ISBN-10 or ISBN-13, hyphens/spaces optional
   @IsString()
+  @IsNotEmpty()
   @Matches(/^(?:\d{9}[\dXx]|\d{13}|(?:\d[- ]?){9}[\dXx]|(?:\d[- ]?){12}\d)$/, {
     message: 'isbn must be a valid ISBN-10 or ISBN-13',
   })

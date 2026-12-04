@@ -56,3 +56,4 @@ model Review {
   createdAt DateTime @default(now())
 
   @@unique([bookId, userId]) // one review per user per book
+}

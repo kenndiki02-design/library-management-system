@@ -32,7 +32,12 @@ export class BooksService {
     }
   }
 
-  async findAll({ genreId, search, page = 1, limit = 10 }: FindAllBooksParams) {
+  async findAll({
+    genreId,
+    search,
+    page = 1,
+    limit = 10,
+  }: FindAllBooksParams = {}) {
     const where: Prisma.BookWhereInput = {};
 
     if (genreId !== undefined) where.genreId = genreId;
