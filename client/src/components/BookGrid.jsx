@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import BookCard from './BookCard';
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+import { API_URL } from '../lib/api';
 
 export default function BookGrid({ genreId, search, sort = 'title' }) {
   const [books, setBooks] = useState([]);

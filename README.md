@@ -4,9 +4,11 @@ NestJS + Prisma + PostgreSQL.
 
 ## Setup
 
+### API
+
 ```bash
 cd api
-cp .env.example .env        # then set DATABASE_URL to your hosted Postgres
+cp .env.example .env        # set DATABASE_URL and replace JWT_SECRET
 npm install
 npx prisma migrate dev --name init
 npx prisma db seed
@@ -15,6 +17,33 @@ npm run build
 
 The Prisma seed command is configured in `api/package.json`. The API build generates
 the Prisma client from the schema before compiling the NestJS application.
+
+### React client
+
+```bash
+cd client
+cp .env.example .env        # set VITE_API_URL if the API is not at localhost:3000
+npm install
+npm run dev
+```
+
+## Deploying the frontend to Vercel
+
+Create a Vercel project from this repository and set its **Root Directory** to
+`client`. Vercel detects Vite automatically; use `npm run build` as the build
+command and `dist` as the output directory. The `client/vercel.json` rewrite
+supports direct links and refreshes on React Router routes.
+
+Set `VITE_API_URL` in the Vercel project environment variables to the public
+HTTPS base URL of the deployed API (without a trailing slash), then redeploy.
+Vite embeds this value at build time. For local development, the client uses
+`http://localhost:3000` when the variable is omitted.
+
+The NestJS API and PostgreSQL database must also be deployed and reachable from
+the browser; deploying the static React client does not deploy the API. Configure
+`DATABASE_URL` and `JWT_SECRET` in the API host, apply the Prisma migrations, and
+seed the database if starting with sample data. The API must allow browser
+requests from the Vercel site and be served over HTTPS.
 
 ## Schema Decisions
 

@@ -154,4 +154,8 @@ button, input, select { font: inherit; }
   .book-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
   .book-detail { grid-template-columns: 1fr; gap: 24px; }
   .detail-cover { min-height: 280px; }
+  .navbar { height: auto; min-height: 64px; flex-wrap: wrap; gap: 12px; padding: 12px 16px; }
+  .nav-links { flex-wrap: wrap; gap: 10px 14px; }
+  .reading-list-item { align-items: flex-start; flex-direction: column; gap: 14px; }
+  .reading-list-item div:last-child { flex-wrap: wrap; }
 }

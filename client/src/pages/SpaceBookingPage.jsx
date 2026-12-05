@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { API_URL } from '../lib/api';
 
 export default function SpaceBookingPage() {
   const [booking, setBooking] = useState({
@@ -22,7 +23,7 @@ export default function SpaceBookingPage() {
     try {
       const token = localStorage.getItem('token');
       const response = await fetch(
-        `${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/bookings`,
+        `${API_URL}/bookings`,
         {
           method: 'POST',
           headers: {

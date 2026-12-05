@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { useReadingList } from '../context/ReadingListContext';
+import { API_URL } from '../lib/api';
 
 export default function ReadingListPage() {
   const { readingList, removeBook, clearList } = useReadingList();
@@ -14,7 +15,7 @@ export default function ReadingListPage() {
     }
     try {
       const response = await fetch(
-        `${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/borrow-requests`,
+        `${API_URL}/borrow-requests`,
         {
           method: 'POST',
           headers: {
